@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 바깥 페이지 (사용자앱) v1.2 · 2026-12-29 · 카카오톡 안에서 열리면 위쪽에 [기본 브라우저로 열기] · v1.1 탭 아이콘, 앱이 알려 준 이름으로 탭 이름 · GAS 사용자앱을 감싸서 구글 안내 줄이 안 보이게 함. 사용자앱 배포 주소가 바뀌면 아래 GAS 주소만 고침 -->
+<!-- 바깥 페이지 (사용자앱) v1.3 · 2026-12-29 · 구글 주소에 /a/~/ 넣음(구글 계정 여러 개 로그인한 휴대폰의 '현재 파일을 열 수 없습니다' 막기) · v1.2 카카오톡 안에서 열리면 위쪽에 [기본 브라우저로 열기] · v1.1 탭 아이콘, 앱이 알려 준 이름으로 탭 이름 · GAS 사용자앱을 감싸서 구글 안내 줄이 안 보이게 함. 사용자앱 배포 주소가 바뀌면 아래 GAS 주소만 고침 -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -20,8 +20,8 @@
 <iframe id="app" title="교회 부서 지출 신청" allow="camera; clipboard-read; clipboard-write"></iframe>
 <noscript><p style="padding:20px;font-family:sans-serif">자바스크립트를 켜 주세요.</p></noscript>
 <script>
-  // 사용자앱 배포 주소 (배포 관리의 웹 앱 URL, …/exec)
-  var GAS = 'https://script.google.com/macros/s/AKfycbwybfOMV-NuLgqpNjxDinU8V7u_8gPfMK4jJ3pmST_Kp9PAVroCHKyd3WNmzdgCOnx15w/exec';
+  // 사용자앱 배포 주소 (배포 관리의 웹 앱 URL에서 script.google.com/ 뒤에 a/~/ 를 넣은 주소. 빼면 계정 여러 개인 휴대폰에서 안 열림)
+  var GAS = 'https://script.google.com/a/~/macros/s/AKfycbwybfOMV-NuLgqpNjxDinU8V7u_8gPfMK4jJ3pmST_Kp9PAVroCHKyd3WNmzdgCOnx15w/exec';
   // ?dept=부서코드 같은 뒷부분을 그대로 넘김
   document.getElementById('app').src = GAS + location.search;
   // 카카오톡 안에서 열렸으면 위쪽 안내 (이 페이지 주소 그대로 기본 브라우저로)
