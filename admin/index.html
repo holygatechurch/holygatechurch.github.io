@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<!-- 바깥 페이지 (부서회계앱) v1.0 · 2026-12-29 · GAS 부서회계앱을 감싸서 구글 안내 줄이 안 보이게 함. 부서회계앱 배포 주소가 바뀌면 아래 GAS 주소만 고침 -->
+<!-- 바깥 페이지 (부서회계앱) v1.1 · 2026-12-29 · 탭 아이콘 추가, 앱이 알려 준 이름으로 탭 이름 바꿈 · GAS 부서회계앱을 감싸서 구글 안내 줄이 안 보이게 함. 부서회계앱 배포 주소가 바뀌면 아래 GAS 주소만 고침 -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>지출관리 · 회계</title>
+<link rel="icon" type="image/png" href="icon_admin.png">
+<link rel="apple-touch-icon" href="icon_admin.png">
 <style>
   html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #fff; }
   iframe { display: block; border: 0; width: 100%; height: 100vh; height: 100dvh; }
@@ -19,6 +21,12 @@
   var GAS = 'https://script.google.com/macros/s/AKfycbyu7dxPy2Ne0Waa3UDqbYQ6BtX2wjcoMlsdcHe7yH-g5DTjcj_xnrSJQfpUcxd8ddk/exec';
   // ?k=링크코드를 그대로 넘김
   document.getElementById('app').src = GAS + location.search;
+  // 앱(html v1.2.1·v1.3.21 이후)이 설정의 화면 이름을 알려 주면 탭 이름으로 씀
+  window.addEventListener('message', function (e) {
+    if (!/(^https:\/\/script\.google\.com$)|(\.googleusercontent\.com$)/.test(e.origin)) return;
+    var d = e.data;
+    if (d && d.type === 'appTitle' && typeof d.title === 'string' && d.title.trim()) document.title = d.title.trim().slice(0, 60);
+  });
 </script>
 </body>
 </html>
