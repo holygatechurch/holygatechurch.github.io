@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 바깥 페이지 (부서회계앱) v1.1 · 2026-12-29 · 탭 아이콘 추가, 앱이 알려 준 이름으로 탭 이름 바꿈 · GAS 부서회계앱을 감싸서 구글 안내 줄이 안 보이게 함. 부서회계앱 배포 주소가 바뀌면 아래 GAS 주소만 고침 -->
+<!-- 바깥 페이지 (부서회계앱) v1.2 · 2026-12-29 · 카카오톡 안에서 열리면 위쪽에 [기본 브라우저로 열기] · v1.1 탭 아이콘, 앱이 알려 준 이름으로 탭 이름 · GAS 부서회계앱을 감싸서 구글 안내 줄이 안 보이게 함. 부서회계앱 배포 주소가 바뀌면 아래 GAS 주소만 고침 -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -10,10 +10,14 @@
 <link rel="apple-touch-icon" href="icon_admin.png">
 <style>
   html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #fff; }
-  iframe { display: block; border: 0; width: 100%; height: 100vh; height: 100dvh; }
+  body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+  iframe { display: block; border: 0; width: 100%; flex: 1; min-height: 0; }
+  #kakao { display: none; padding: 10px 14px; background: #fbf3dc; color: #5c4708; font: 14px/1.5 -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; border-bottom: 1px solid #ecdcae; }
+  #kakao a { display: inline-block; margin-top: 6px; padding: 6px 12px; border-radius: 8px; background: #2f5d50; color: #fff; text-decoration: none; font-weight: 600; }
 </style>
 </head>
 <body>
+<div id="kakao"><b>카카오톡 안에서 열렸어요.</b> 사진 첨부·파일 받기가 잘 안 될 수 있어요. Chrome이나 Safari로 열어 주세요.<br><a id="openExt" href="#">기본 브라우저로 열기</a></div>
 <iframe id="app" title="지출관리 · 회계" allow="clipboard-read; clipboard-write"></iframe>
 <noscript><p style="padding:20px;font-family:sans-serif">자바스크립트를 켜 주세요.</p></noscript>
 <script>
@@ -21,6 +25,11 @@
   var GAS = 'https://script.google.com/macros/s/AKfycbyu7dxPy2Ne0Waa3UDqbYQ6BtX2wjcoMlsdcHe7yH-g5DTjcj_xnrSJQfpUcxd8ddk/exec';
   // ?k=링크코드를 그대로 넘김
   document.getElementById('app').src = GAS + location.search;
+  // 카카오톡 안에서 열렸으면 위쪽 안내 (이 페이지 주소 그대로 기본 브라우저로)
+  if (/KAKAOTALK/i.test(navigator.userAgent)) {
+    document.getElementById('kakao').style.display = 'block';
+    document.getElementById('openExt').href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href);
+  }
   // 앱(html v1.2.1·v1.3.21 이후)이 설정의 화면 이름을 알려 주면 탭 이름으로 씀
   window.addEventListener('message', function (e) {
     if (!/(^https:\/\/script\.google\.com$)|(\.googleusercontent\.com$)/.test(e.origin)) return;
