@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<!-- 시험용 페이지 v1.0 · 2026-12-29 · 바깥 페이지 안에서 어느 구글 주소 모양이 열리는지 확인. 시험이 끝나면 GitHub에서 지움 -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>주소 시험</title>
+<style>
+  html, body { margin: 0; height: 100%; font: 15px/1.5 sans-serif; }
+  body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+  nav { display: flex; gap: 6px; padding: 8px; background: #eee; flex-wrap: wrap; }
+  nav a { padding: 8px 12px; border-radius: 8px; background: #2f5d50; color: #fff; text-decoration: none; }
+  nav a.on { background: #b4432f; }
+  #now { padding: 4px 8px; font-size: 12px; color: #555; word-break: break-all; }
+  iframe { flex: 1; border: 0; width: 100%; min-height: 0; }
+</style>
+</head>
+<body>
+<nav>
+  <a href="?v=0">0 원래</a><a href="?v=1">1 /a/~/</a><a href="?v=2">2 /a/도메인/macros</a><a href="?v=3">3 /a/macros/도메인</a>
+</nav>
+<div id="now">위 버튼을 눌러 하나씩 시험하세요</div>
+<iframe id="app" allow="camera; clipboard-read; clipboard-write"></iframe>
+<script>
+  var ID = 'AKfycbwybfOMV-NuLgqpNjxDinU8V7u_8gPfMK4jJ3pmST_Kp9PAVroCHKyd3WNmzdgCOnx15w';
+  var URLS = [
+    'https://script.google.com/macros/s/' + ID + '/exec',
+    'https://script.google.com/a/~/macros/s/' + ID + '/exec',
+    'https://script.google.com/a/holygatechurch.org/macros/s/' + ID + '/exec',
+    'https://script.google.com/a/macros/holygatechurch.org/s/' + ID + '/exec'
+  ];
+  var v = (location.search.match(/v=(\d)/) || [])[1];
+  if (v != null && URLS[v]) {
+    document.getElementById('app').src = URLS[v];
+    document.getElementById('now').textContent = v + '번 시험 중: ' + URLS[v];
+    document.querySelectorAll('nav a')[v].className = 'on';
+  }
+</script>
+</body>
+</html>
