@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 바깥 페이지 (부서회계앱) v1.4 · 2026-12-29 · 구글 주소를 /a/macros/holygatechurch.org/s/…/exec 모양으로 (원래 모양은 계정 여러 개인 휴대폰에서, /a/~/는 교회 계정 로그인한 PC에서 '현재 파일을 열 수 없습니다') · v1.2 카카오톡 안에서 열리면 위쪽에 [기본 브라우저로 열기] · v1.1 탭 아이콘, 앱이 알려 준 이름으로 탭 이름 · GAS 부서회계앱을 감싸서 구글 안내 줄이 안 보이게 함. 부서회계앱 배포 주소가 바뀌면 아래 GAS 주소만 고침 -->
+<!-- 바깥 페이지 (부서회계앱) v1.5 · 2026-12-29 · 구글 주소 모양 4가지를 차례로 시도(앱이 이름을 알려 오면 성공, 10초 안에 안 오면 다음 모양). 앱이 뜰 때까지 '여는 중…' 가림 화면. 구글 계정이 여러 개 로그인된 브라우저마다 열리는 모양이 달라서. 열린 모양은 이 브라우저에 기억 · v1.4 교회 도메인 모양 · v1.2 카카오톡 안에서 열리면 위쪽에 [기본 브라우저로 열기] · v1.1 탭 아이콘, 앱이 알려 준 이름으로 탭 이름 · GAS 부서회계앱을 감싸서 구글 안내 줄이 안 보이게 함. 부서회계앱 배포 주소가 바뀌면 아래 ID만 고침 -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -11,30 +11,65 @@
 <style>
   html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #fff; }
   body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
-  iframe { display: block; border: 0; width: 100%; flex: 1; min-height: 0; }
+  #stage { position: relative; flex: 1; min-height: 0; }
+  iframe { position: absolute; inset: 0; display: block; border: 0; width: 100%; height: 100%; visibility: hidden; }
+  iframe.ok { visibility: visible; }
+  #cover { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: #f5f3ef; color: #4d473f; text-align: center; padding: 24px; font: 16px/1.6 -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  #cover .spin { width: 28px; height: 28px; border: 3px solid #d8d2c6; border-top-color: #2f5d50; border-radius: 50%; animation: sp 1s linear infinite; }
+  #cover small { display: none; font-size: 13px; color: #7a746a; }
+  @keyframes sp { to { transform: rotate(360deg); } }
   #kakao { display: none; padding: 10px 14px; background: #fbf3dc; color: #5c4708; font: 14px/1.5 -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; border-bottom: 1px solid #ecdcae; }
   #kakao a { display: inline-block; margin-top: 6px; padding: 6px 12px; border-radius: 8px; background: #2f5d50; color: #fff; text-decoration: none; font-weight: 600; }
 </style>
 </head>
 <body>
 <div id="kakao"><b>카카오톡 안에서 열렸어요.</b> 사진 첨부·파일 받기가 잘 안 될 수 있어요. Chrome이나 Safari로 열어 주세요.<br><a id="openExt" href="#">기본 브라우저로 열기</a></div>
+<div id="fail" style="display:none;padding:16px 18px;font:15px/1.6 -apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:#fbeae6;color:#7a2a1c"><b>화면을 열지 못했어요.</b><br>이 브라우저에 구글 계정이 여러 개 로그인돼 있으면 생길 수 있어요. 시크릿 창(새 시크릿 탭)에서 이 주소를 열거나, 아래 버튼으로 구글 주소에서 바로 여세요.<br><a id="direct" href="#" target="_top" style="display:inline-block;margin-top:8px;padding:6px 12px;border-radius:8px;background:#2f5d50;color:#fff;text-decoration:none;font-weight:600">구글 주소로 바로 열기</a></div>
+<div id="stage">
 <iframe id="app" title="지출관리 · 회계" allow="clipboard-read; clipboard-write"></iframe>
+<div id="cover"><div class="spin"></div><b>여는 중… 잠시만 기다려 주세요</b><small id="slow">계속 안 열리면 시크릿 창(새 시크릿 탭)에서 이 주소를 열어 보세요</small></div>
+</div>
 <noscript><p style="padding:20px;font-family:sans-serif">자바스크립트를 켜 주세요.</p></noscript>
 <script>
-  // 부서회계앱 배포 주소 (배포 관리의 웹 앱 URL에서 script.google.com/macros/ 를 script.google.com/a/macros/holygatechurch.org/ 로 바꾼 주소. 바꾸지 않으면 계정 여러 개인 휴대폰에서 안 열림)
-  var GAS = 'https://script.google.com/a/macros/holygatechurch.org/s/AKfycbyu7dxPy2Ne0Waa3UDqbYQ6BtX2wjcoMlsdcHe7yH-g5DTjcj_xnrSJQfpUcxd8ddk/exec';
-  // ?k=링크코드를 그대로 넘김
-  document.getElementById('app').src = GAS + location.search;
+  // 부서회계앱 배포 ID (배포 관리의 웹 앱 URL에서 /s/ 와 /exec 사이). 배포 주소가 바뀌면 이것만 고침
+  var ID = 'AKfycbyu7dxPy2Ne0Waa3UDqbYQ6BtX2wjcoMlsdcHe7yH-g5DTjcj_xnrSJQfpUcxd8ddk';
+  // 같은 앱을 여는 구글 주소 모양 4가지. 브라우저(로그인한 구글 계정)에 따라 막히는 모양이 달라서 차례로 시도함
+  var FORMS = [
+    'https://script.google.com/a/macros/holygatechurch.org/s/' + ID + '/exec',
+    'https://script.google.com/macros/s/' + ID + '/exec',
+    'https://script.google.com/a/holygatechurch.org/macros/s/' + ID + '/exec',
+    'https://script.google.com/a/~/macros/s/' + ID + '/exec'
+  ];
+  var LS_KEY = 'gasForm_a', WAIT = 10000;   // 앱이 이름을 알려 오기를 기다리는 시간 (10초)
+  var frame = document.getElementById('app'), order = [], step = 0, timer = null, ok = false;
+  var saved = -1; try { var sv = localStorage.getItem(LS_KEY); if (sv !== null && sv !== '') saved = Number(sv); } catch (e) {}
+  if (saved >= 0 && saved < FORMS.length) order.push(saved);   // 지난번에 열린 모양부터
+  for (var n = 0; n < FORMS.length; n++) if (order.indexOf(n) < 0) order.push(n);
+  document.getElementById('direct').href = FORMS[1] + location.search;
+  function tryNext() {
+    if (ok) return;
+    if (step >= order.length) { document.getElementById('cover').style.display = 'none'; document.getElementById('fail').style.display = 'block'; return; }
+    if (step === 1) document.getElementById('slow').style.display = 'block';   // 첫 주소가 10초 안에 안 열림
+    frame.dataset.form = order[step];
+    frame.src = FORMS[order[step]] + location.search;   // ?k=링크코드를 그대로 넘김
+    step++;
+    timer = setTimeout(tryNext, WAIT);
+  }
+  tryNext();
   // 카카오톡 안에서 열렸으면 위쪽 안내 (이 페이지 주소 그대로 기본 브라우저로)
   if (/KAKAOTALK/i.test(navigator.userAgent)) {
     document.getElementById('kakao').style.display = 'block';
     document.getElementById('openExt').href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href);
   }
-  // 앱(html v1.2.1·v1.3.21 이후)이 설정의 화면 이름을 알려 주면 탭 이름으로 씀
+  // 앱(html v1.2.1·v1.3.21 이후)이 화면 이름을 알려 오면 = 열린 것. 탭 이름으로 쓰고, 이 주소 모양을 기억함
   window.addEventListener('message', function (e) {
     if (!/(^https:\/\/script\.google\.com$)|(\.googleusercontent\.com$)/.test(e.origin)) return;
     var d = e.data;
-    if (d && d.type === 'appTitle' && typeof d.title === 'string' && d.title.trim()) document.title = d.title.trim().slice(0, 60);
+    if (!d || d.type !== 'appTitle') return;
+    if (!ok) { ok = true; clearTimeout(timer); document.getElementById('fail').style.display = 'none';
+      document.getElementById('cover').style.display = 'none'; frame.className = 'ok';
+      try { localStorage.setItem(LS_KEY, frame.dataset.form); } catch (err) {} }
+    if (typeof d.title === 'string' && d.title.trim()) document.title = d.title.trim().slice(0, 60);
   });
 </script>
 </body>
