@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<!-- 바깥 페이지 (사용자앱) v1.0 · 2026-12-29 · GAS 사용자앱을 감싸서 구글 안내 줄이 안 보이게 함. 사용자앱 배포 주소가 바뀌면 아래 GAS 주소만 고침 -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>교회 부서 지출 신청</title>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #fff; }
+  iframe { display: block; border: 0; width: 100%; height: 100vh; height: 100dvh; }
+</style>
+</head>
+<body>
+<iframe id="app" title="교회 부서 지출 신청" allow="camera; clipboard-read; clipboard-write"></iframe>
+<noscript><p style="padding:20px;font-family:sans-serif">자바스크립트를 켜 주세요.</p></noscript>
+<script>
+  // 사용자앱 배포 주소 (배포 관리의 웹 앱 URL, …/exec)
+  var GAS = 'https://script.google.com/macros/s/AKfycbwybfOMV-NuLgqpNjxDinU8V7u_8gPfMK4jJ3pmST_Kp9PAVroCHKyd3WNmzdgCOnx15w/exec';
+  // ?dept=부서코드 같은 뒷부분을 그대로 넘김
+  document.getElementById('app').src = GAS + location.search;
+</script>
+</body>
+</html>
